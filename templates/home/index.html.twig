@@ -9,6 +9,7 @@
             <input type="password" name="_password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="current-password" required>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
             <button type="submit">Se connecter</button>
+            <button type="button" data-open-registration>Créer un compte</button>
             {% if error %}
                 <p class="error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
             {% endif %}
@@ -43,4 +44,7 @@
             {% endif %}
         </main>
     </div>
+    {% if not app.user %}
+        {% include 'registration/_dialog.html.twig' with {form: registration_form} %}
+    {% endif %}
 {% endblock %}
