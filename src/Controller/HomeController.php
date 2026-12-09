@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Form\RegistrationType;
 use App\Repository\PhotoRepository;
 use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -42,6 +43,7 @@ class HomeController extends AbstractController
             'photos' => $selected ? $this->photos->findPublished($selected) : [],
             'last_username' => $this->authenticationUtils->getLastUsername(),
             'error' => $this->authenticationUtils->getLastAuthenticationError(),
+            'registration_form' => $this->createForm(RegistrationType::class, new User())->createView(),
         ]);
     }
 }

@@ -1,0 +1,17 @@
+<h2>Créer un compte</h2>
+{{ form_start(form, {action: path('app_register')}) }}
+    {{ form_errors(form) }}
+    {{ form_row(form.email) }}
+    {{ form_row(form.pseudo) }}
+    {{ form_row(form.age) }}
+    <div class="captcha">
+        {{ form_label(form.captcha) }}
+        <img src="{{ path('app_captcha', {t: random()}) }}" alt="Code à recopier" width="180" height="60">
+        {{ form_widget(form.captcha) }}
+        {{ form_errors(form.captcha) }}
+    </div>
+    <p class="actions">
+        <button type="button" data-close>Annuler</button>
+        <button type="submit">Créer le compte</button>
+    </p>
+{{ form_end(form) }}
