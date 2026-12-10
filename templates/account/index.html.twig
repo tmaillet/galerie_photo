@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block account %}
+    <span>{{ app.user.pseudo }}</span>
+{% endblock %}
+
+{% block body %}
+    <main class="account">
+        <div class="account-head">
+            <h1>Mes photos</h1>
+            <button type="button" data-open="#upload-dialog">Ajouter une photo</button>
+        </div>
+        <dialog id="upload-dialog">
+            <h2>Ajouter une photo</h2>
+            <p class="actions"><button type="button" data-close>Fermer</button></p>
+        </dialog>
+    </main>
+{% endblock %}

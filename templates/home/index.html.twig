@@ -2,7 +2,7 @@
 
 {% block account %}
     {% if app.user %}
-        <span>{{ app.user.pseudo }}</span>
+        <a href="{{ path('app_account') }}">{{ app.user.pseudo }}</a>
     {% else %}
         <form class="login" action="{{ path('app_login') }}" method="post">
             <input type="email" name="_username" value="{{ last_username }}" placeholder="E-mail" aria-label="E-mail" autocomplete="username" required>
