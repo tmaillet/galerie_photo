@@ -14,5 +14,25 @@
             <h2>Ajouter une photo</h2>
             <p class="actions"><button type="button" data-close>Fermer</button></p>
         </dialog>
+
+        <div class="board">
+            {% for photo in photos %}
+                <figure>
+                    <img src="{{ asset('uploads/' ~ photo.filename) }}" alt="Photo ajoutée le {{ photo.createdAt|date('d/m/Y', 'Europe/Paris') }}" loading="lazy">
+                    <figcaption>
+                        <label>N° d'ordre <input type="number" value="{{ photo.position }}" readonly></label>
+                        <button type="button" disabled>Supprimer</button>
+                        <span>{{ photo.createdAt|date('d/m/Y H:i', 'Europe/Paris') }}</span>
+                        <span>
+                            {%- if photo.size >= 1048576 -%}
+                                {{ (photo.size / 1048576)|number_format(1, ',', ' ') }} Mo
+                            {%- else -%}
+                                {{ (photo.size / 1024)|round }} Ko
+                            {%- endif -%}
+                        </span>
+                    </figcaption>
+                </figure>
+            {% endfor %}
+        </div>
     </main>
 {% endblock %}
