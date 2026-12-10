@@ -1,23 +1,21 @@
 import './styles/app.css';
 
-const dialog = document.querySelector('#registration-dialog');
+document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-open]');
+    if (opener) {
+        document.querySelector(opener.dataset.open).showModal();
+    }
+    if (event.target.closest('[data-close]')) {
+        event.target.closest('dialog').close();
+    }
+});
 
-if (dialog) {
-    document.querySelector('[data-open-registration]').addEventListener('click', () => dialog.showModal());
+document.querySelector('#registration-dialog')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
 
-    dialog.addEventListener('click', (event) => {
-        if (event.target.closest('[data-close]')) {
-            dialog.close();
-        }
-    });
-
-    dialog.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const form = event.target;
-        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-
-        if (response.status === 201 || response.status === 422) {
-            dialog.querySelector('#registration-content').innerHTML = await response.text();
-        }
-    });
-}
+    if (response.status === 201 || response.status === 422) {
+        document.querySelector('#registration-content').innerHTML = await response.text();
+    }
+});

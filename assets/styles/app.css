@@ -20,3 +20,6 @@ dialog form > div { display: grid; gap: .25rem; margin-bottom: .75rem; }
 dialog ul { margin: 0; padding: 0; list-style: none; color: #b3261e; font-size: .9rem; }
 .captcha img { width: 180px; height: 60px; }
 .actions { display: flex; gap: .5rem; justify-content: flex-end; }
+.account { padding: 1.5rem; }
+.account-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.account-head h1 { margin: 0; }
