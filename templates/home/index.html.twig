@@ -10,9 +10,13 @@
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
             <button type="submit">Se connecter</button>
             <button type="button" data-open-registration>Créer un compte</button>
-            {% if error %}
-                <p class="error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
-            {% endif %}
+            {% for message in app.flashes('login') %}
+                <p class="error" role="alert">{{ message }}</p>
+            {% else %}
+                {% if error %}
+                    <p class="error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+                {% endif %}
+            {% endfor %}
         </form>
     {% endif %}
 {% endblock %}

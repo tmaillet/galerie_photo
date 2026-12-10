@@ -15,6 +15,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[UniqueEntity('pseudo', message: 'Ce pseudo est déjà utilisé.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    public const MAX_FAILED_ATTEMPTS = 3;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -41,6 +43,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private string $password = '';
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 0])]
+    private int $failedAttempts = 0;
+
+    #[ORM\Column(options: ['default' => false])]
+    private bool $blocked = false;
 
     public function getId(): ?int
     {
@@ -110,6 +118,27 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->password = $password;
 
         return $this;
+    }
+
+    public function getFailedAttempts(): int
+    {
+        return $this->failedAttempts;
+    }
+
+    public function isBlocked(): bool
+    {
+        return $this->blocked;
+    }
+
+    public function registerFailedLogin(): void
+    {
+        ++$this->failedAttempts;
+        $this->blocked = $this->failedAttempts >= self::MAX_FAILED_ATTEMPTS;
+    }
+
+    public function resetFailedLogins(): void
+    {
+        $this->failedAttempts = 0;
     }
 
     public function __serialize(): array
