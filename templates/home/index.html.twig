@@ -2,17 +2,21 @@
 
 {% block account %}
     {% if app.user %}
-        <span>{{ app.user.pseudo }}</span>
+        <a href="{{ path('app_account') }}">{{ app.user.pseudo }}</a>
     {% else %}
         <form class="login" action="{{ path('app_login') }}" method="post">
             <input type="email" name="_username" value="{{ last_username }}" placeholder="E-mail" aria-label="E-mail" autocomplete="username" required>
             <input type="password" name="_password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="current-password" required>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
             <button type="submit">Se connecter</button>
-            <button type="button" data-open-registration>Créer un compte</button>
-            {% if error %}
-                <p class="error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
-            {% endif %}
+            <button type="button" data-open="#registration-dialog">Créer un compte</button>
+            {% for message in app.flashes('login') %}
+                <p class="error" role="alert">{{ message }}</p>
+            {% else %}
+                {% if error %}
+                    <p class="error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+                {% endif %}
+            {% endfor %}
         </form>
     {% endif %}
 {% endblock %}
