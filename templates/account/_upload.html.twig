@@ -1,0 +1,9 @@
+<h2>Ajouter une photo</h2>
+{{ form_start(form, {action: path('app_photo_upload')}) }}
+    {{ form_errors(form) }}
+    {{ form_row(form.file) }}
+    <p class="actions">
+        <button type="button" data-close>Annuler</button>
+        <button type="submit">Valider</button>
+    </p>
+{{ form_end(form) }}

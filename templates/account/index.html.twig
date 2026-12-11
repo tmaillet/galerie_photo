@@ -11,8 +11,9 @@
             <button type="button" data-open="#upload-dialog">Ajouter une photo</button>
         </div>
         <dialog id="upload-dialog">
-            <h2>Ajouter une photo</h2>
-            <p class="actions"><button type="button" data-close>Fermer</button></p>
+            <div id="upload-content">
+                {% include 'account/_upload.html.twig' with {form: upload_form} %}
+            </div>
         </dialog>
 
         <div class="board">
