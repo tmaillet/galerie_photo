@@ -7,6 +7,7 @@ use App\Form\PhotoUploadType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -63,6 +64,22 @@ class PhotoController extends AbstractController
             $photo->setPosition($position);
             $this->em->flush();
         }
+
+        return $this->redirectToRoute('app_account');
+    }
+
+    #[Route('/mon-espace/photos/{id}/supprimer', name: 'app_photo_delete', methods: ['POST'])]
+    public function delete(Photo $photo, Request $request): Response
+    {
+        if ($photo->getOwner()->getId() !== $this->getUser()->getId()
+            || !$this->isCsrfTokenValid('photo_delete', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $path = $this->uploadDir.'/'.$photo->getFilename();
+        $this->em->remove($photo);
+        $this->em->flush();
+        (new Filesystem())->remove($path);
 
         return $this->redirectToRoute('app_account');
     }

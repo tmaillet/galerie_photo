@@ -28,7 +28,10 @@
                             <label>N° d'ordre <input type="number" name="position" value="{{ photo.position }}" min="1" max="9999" placeholder="—"></label>
                             <input type="hidden" name="_token" value="{{ csrf_token('photo_position') }}">
                         </form>
-                        <button type="button" disabled>Supprimer</button>
+                        <form method="post" action="{{ path('app_photo_delete', {id: photo.id}) }}" data-confirm="Supprimer définitivement cette photo ?">
+                            <input type="hidden" name="_token" value="{{ csrf_token('photo_delete') }}">
+                            <button type="submit">Supprimer</button>
+                        </form>
                         <span>{{ photo.createdAt|date('d/m/Y H:i', 'Europe/Paris') }}</span>
                         <span>
                             {%- if photo.size >= 1048576 -%}
