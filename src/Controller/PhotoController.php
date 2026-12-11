@@ -45,4 +45,25 @@ class PhotoController extends AbstractController
 
         return $this->render('account/_upload.html.twig', ['form' => $form], new Response(status: 422));
     }
+
+    #[Route('/mon-espace/photos/{id}/ordre', name: 'app_photo_position', methods: ['POST'])]
+    public function position(Photo $photo, Request $request): Response
+    {
+        if ($photo->getOwner()->getId() !== $this->getUser()->getId()
+            || !$this->isCsrfTokenValid('photo_position', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $value = trim($request->request->getString('position'));
+        $position = '' === $value ? null : filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 9999]]);
+
+        if (false === $position) {
+            $this->addFlash('error', "Le numéro d'ordre doit être un entier de 1 à 9999, ou vide pour ne pas publier la photo.");
+        } else {
+            $photo->setPosition($position);
+            $this->em->flush();
+        }
+
+        return $this->redirectToRoute('app_account');
+    }
 }

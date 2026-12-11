@@ -10,6 +10,9 @@
             <h1>Mes photos</h1>
             <button type="button" data-open="#upload-dialog">Ajouter une photo</button>
         </div>
+        {% for message in app.flashes('error') %}
+            <p class="error" role="alert">{{ message }}</p>
+        {% endfor %}
         <dialog id="upload-dialog">
             <div id="upload-content">
                 {% include 'account/_upload.html.twig' with {form: upload_form} %}
@@ -21,7 +24,10 @@
                 <figure>
                     <img src="{{ asset('uploads/' ~ photo.filename) }}" alt="Photo ajoutée le {{ photo.createdAt|date('d/m/Y', 'Europe/Paris') }}" loading="lazy">
                     <figcaption>
-                        <label>N° d'ordre <input type="number" value="{{ photo.position }}" readonly></label>
+                        <form class="position" method="post" action="{{ path('app_photo_position', {id: photo.id}) }}">
+                            <label>N° d'ordre <input type="number" name="position" value="{{ photo.position }}" min="1" max="9999" placeholder="—"></label>
+                            <input type="hidden" name="_token" value="{{ csrf_token('photo_position') }}">
+                        </form>
                         <button type="button" disabled>Supprimer</button>
                         <span>{{ photo.createdAt|date('d/m/Y H:i', 'Europe/Paris') }}</span>
                         <span>
