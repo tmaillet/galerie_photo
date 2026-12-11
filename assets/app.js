@@ -33,3 +33,9 @@ document.querySelector('#registration-dialog')?.addEventListener('submit', async
         document.querySelector('#registration-content').innerHTML = await response.text();
     }
 });
+
+document.addEventListener('change', (event) => {
+    if (event.target.matches('.position input[name="position"]')) {
+        event.target.form.requestSubmit();
+    }
+});
