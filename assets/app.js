@@ -10,6 +10,20 @@ document.addEventListener('click', (event) => {
     }
 });
 
+document.querySelector('#upload-dialog')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+
+    if (response.status === 201) {
+        location.reload();
+    } else if (response.status === 422) {
+        document.querySelector('#upload-content').innerHTML = await response.text();
+    } else {
+        form.insertAdjacentHTML('afterbegin', '<p class="error">Envoi impossible : fichier trop volumineux ou erreur serveur.</p>');
+    }
+});
+
 document.querySelector('#registration-dialog')?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.target;
