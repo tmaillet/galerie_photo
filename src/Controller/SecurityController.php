@@ -11,4 +11,10 @@ class SecurityController
     {
         throw new \LogicException('Route interceptée par le pare-feu.');
     }
+
+    #[Route('/deconnexion', name: 'app_logout', methods: ['POST'])]
+    public function logout(): never
+    {
+        throw new \LogicException('Route interceptée par le pare-feu.');
+    }
 }
