@@ -15,6 +15,10 @@ class AccountController extends AbstractController
     #[Route('/mon-espace', name: 'app_account', methods: ['GET'])]
     public function index(PhotoRepository $photos): Response
     {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_admin');
+        }
+
         return $this->render('account/index.html.twig', [
             'photos' => $photos->findBy(['owner' => $this->getUser()], ['createdAt' => 'DESC']),
             'upload_form' => $this->createForm(PhotoUploadType::class)->createView(),
