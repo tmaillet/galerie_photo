@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block account %}
+    {% include '_session.html.twig' %}
+{% endblock %}
+
+{% block body %}
+    <main class="account">
+        <h1>Utilisateurs</h1>
+        <table class="users">
+            <thead>
+                <tr><th>Pseudo</th><th>E-mail</th><th>Âge</th><th>Statut</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.pseudo }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.age }}</td>
+                        <td>{{ user.blocked ? 'Bloqué' : 'Actif' }}</td>
+                        <td>
+                            {% if 'ROLE_ADMIN' not in user.roles %}
+                                <div class="row-actions">
+                                    {% if user.blocked or user.failedAttempts > 0 %}
+                                        <form method="post" action="{{ path('app_admin_unblock', {id: user.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('admin_user') }}">
+                                            <button type="submit">Débloquer</button>
+                                        </form>
+                                    {% endif %}
+                                    <form method="post" action="{{ path('app_admin_delete', {id: user.id}) }}" data-confirm="Supprimer ce compte et toutes ses photos ?">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('admin_user') }}">
+                                        <button type="submit">Supprimer</button>
+                                    </form>
+                                </div>
+                            {% else %}
+                                Administrateur
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+{% endblock %}

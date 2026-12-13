@@ -141,6 +141,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->failedAttempts = 0;
     }
 
+    public function unblock(): void
+    {
+        $this->blocked = false;
+        $this->failedAttempts = 0;
+    }
+
     public function __serialize(): array
     {
         $data = (array) $this;
