@@ -1,8 +1,8 @@
 FROM php:8.4-fpm-alpine
 
-RUN apk add --no-cache git unzip icu-dev libzip-dev postgresql-dev libpng-dev libjpeg-turbo-dev \
+RUN apk add --no-cache git unzip icu-dev libzip-dev libpng-dev libjpeg-turbo-dev \
     && docker-php-ext-configure gd --with-jpeg \
-    && docker-php-ext-install -j"$(nproc)" intl zip pdo_pgsql opcache gd
+    && docker-php-ext-install -j"$(nproc)" intl zip pdo_mysql opcache gd
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY uploads.ini /usr/local/etc/php/conf.d/uploads.ini

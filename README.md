@@ -1,6 +1,6 @@
 # Galerie Photo
 
-Site de gestion de galeries photo (Symfony + Docker).
+Site de gestion de galeries photo (Symfony, MySQL, Docker).
 
 ## Fonctionnalités
 - Inscription / connexion (blocage après 3 échecs)
